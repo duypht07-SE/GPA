@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPA của tôi: tính điểm và mục tiêu ra trường</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--edge:#101a33;--bg:#f4f6fb;--surface:#fff;--ink:#101a33;--mute:#5b6580;--line:#d9deea;--accent:#2347d9;--on:#fff;--mark:#ffd24a;--ok:#0f7a4d;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--edge:#5a6ca8;--bg:#0e1424;--surface:#161e33;--ink:#eaf0ff;--mute:#9aa6c4;--line:#2a3555;--accent:#7b97ff;--on:#0e1424;--ok:#4cd39a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--edge:#5a6ca8;--bg:#0e1424;--surface:#161e33;--ink:#eaf0ff;--mute:#9aa6c4;--line:#2a3555;--accent:#7b97ff;--on:#0e1424;--ok:#4cd39a;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--bg) radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:400 16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:56ch}
+section{background:var(--surface);border:2px solid var(--edge);border-radius:18px;padding:22px;margin-bottom:26px;box-shadow:5px 5px 0 var(--edge)}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:500;color:var(--mute);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.c{text-align:center;font-weight:600;min-width:44px}
+input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+td input[type=number]{width:84px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px}
+button.pri{background:var(--accent);color:var(--on);border:2px solid var(--edge);font-weight:600;box-shadow:3px 3px 0 var(--edge)}button.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+button.x{border:0;background:none;color:var(--mute);padding:4px 8px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.result{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.big b{font-size:clamp(52px,12vw,84px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big span{color:var(--mute)}
+.meta{margin:6px 0 0;color:var(--mute)}
+.meta strong{color:var(--ink)}
+.scale{position:relative;margin:76px 4px 34px}
+.track{display:flex;height:14px;border-radius:7px;overflow:hidden}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-8px;width:3px;height:30px;border-radius:2px;transform:translateX(-1px);transition:left .35s ease}
+.pin em{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;padding:2px 7px;border-radius:6px}
+.pin.me{background:var(--ink)}.pin.me em{background:var(--ink);color:var(--bg)}
+.pin.tg{background:var(--mark);top:-30px;height:52px}.pin.tg em{background:var(--mark);color:#101a33;bottom:56px}.pin.r em{left:auto;right:-4px;transform:none}.pin.l em{left:-4px;transform:none}
+.tick{position:absolute;top:20px;font-size:12px;color:var(--mute);transform:translateX(-50%);text-align:center;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.chips button[aria-pressed=true]{background:var(--mark);color:#101a33;border-color:var(--mark);font-weight:600}
+.verdict{margin-top:18px;padding:16px;border-radius:12px;background:var(--bg);border-left:5px solid var(--accent)}
+.verdict b.n{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.verdict.bad{border-left-color:var(--bad)}.verdict.good{border-left-color:var(--ok)}
+.lv td:last-child{color:var(--mute)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.mascot{font-size:clamp(48px,11vw,76px);line-height:1;display:inline-block}.mascot.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.4) rotate(-12deg)}}.quip{margin:10px 0 0;font-weight:600;font-size:17px}.badge{display:inline-block;background:var(--mark);color:#101a33;font-weight:700;font-size:13px;padding:4px 12px;border:2px solid var(--edge);border-radius:999px;transform:rotate(-2deg);margin-bottom:14px}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.conf{position:fixed;top:-30px;font-size:24px;pointer-events:none;z-index:30;animation:fall 1.9s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-bottom:14px}
+.fgrid .s2{grid-column:1/-1}
+.q{font-size:13px;color:var(--mute);min-height:20px;margin-top:4px}
+.qc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qc span{font-size:13px;color:var(--mute);margin-right:4px}
+.qc button{padding:6px 12px;min-width:42px;min-height:38px}
+.qc button[aria-pressed=true]{background:var(--mark);color:#101a33;border-color:var(--mark);font-weight:600}
+.wide{width:100%;padding:12px;font-size:17px}
+@media (max-width:640px){
+body{font-size:15.5px}
+.wrap{padding:18px 12px 48px}
+section{padding:16px;box-shadow:4px 4px 0 var(--edge);margin-bottom:20px}
+.grades thead{display:none}
+.grades,.grades tbody{display:block}
+.grades tr{display:grid;grid-template-columns:auto 1fr auto auto auto auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.grades td,.grades td.c{border:0;padding:0;min-width:0}
+.grades td:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grades td:nth-child(3)::after{content:" tc";font-weight:400;color:var(--mute);font-size:12px}
+.grades td.empty{grid-column:1/-1;padding:14px 0}
+.grades .x{min-width:40px;min-height:40px}
+input[type=checkbox]{width:22px;height:22px}
+.card .row button{flex:1 1 100%}
+.verdict b.n{font-size:28px}
+}
+.ov{position:fixed;inset:0;background:rgba(10,15,30,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+.ov[hidden]{display:none}
+.card{background:var(--surface);border:2px solid var(--edge);box-shadow:6px 6px 0 var(--edge);border-radius:18px;padding:22px;max-width:440px;width:100%;text-align:center}
+.card h3{margin:8px 0 6px;font-size:19px}.card p{margin:6px 0}.card .row{justify-content:center}.delta{font-weight:700;font-variant-numeric:tabular-nums}
+td.empty{text-align:center;color:var(--mute);padding:22px}
+@media (prefers-reduced-motion:reduce){.pin{transition:none}.mascot.pop{animation:none}.conf{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">Cảnh báo: có chửi, không khóc nha.</span>
+<h1>GPA của tôi</h1>
+<p class="sub">Nhập điểm, nhận sự thật trần trụi (kèm vài câu chửi). Tự chịu trách nhiệm với cảm xúc của bạn nha.</p>
+
+<section id="inp">
+<h2>Nhập môn học</h2>
+<p class="hint">Điền xong nhấn Enter hoặc bấm nút. Trước khi vào bảng sẽ có màn phán xét nhỏ để bạn xác nhận.</p>
+<div class="fgrid">
+<div class="s2"><label for="fN">Tên môn</label><input type="text" id="fN" placeholder="Giải tích (nỗi đau ngọt ngào)" autocomplete="off" enterkeyhint="next"></div>
+<div><label for="fC">Tín chỉ</label><input type="number" id="fC" min="1" step="1" inputmode="numeric" placeholder="3" enterkeyhint="next"></div>
+<div><label for="fS">Điểm</label><input type="text" id="fS" maxlength="3" placeholder="B+ hoặc 3.5" autocomplete="off" autocapitalize="characters" enterkeyhint="done"><div class="q" id="fQ"></div></div>
+<div class="s2" id="cC"></div>
+<div class="s2" id="cG"></div>
+</div>
+<button class="pri wide" id="fGo">Chấm điểm đi</button>
+</section>
+<section id="calc">
+<h2>GPA hiện tại</h2>
+<div>
+<div class="big"><span class="mascot" id="mascot">😶</span><b id="g4">—</b><span>/ 4.00</span></div><p class="quip" id="quip"></p>
+<p class="meta" id="info">Nhập ít nhất một môn có tín chỉ và điểm để xem kết quả.</p>
+<div class="scale" aria-hidden="true">
+<div class="track" id="track"></div>
+<div class="pin me" id="pinMe" style="left:0;opacity:0"><em id="pinMeL"></em></div>
+<div class="pin tg" id="pinTg" style="left:0;opacity:0"><em id="pinTgL"></em></div>
+<span class="tick" style="left:50%">2.0<br>TB</span><span class="tick" style="left:62.5%">2.5<br>Khá</span><span class="tick" style="left:80%">3.2<br>Giỏi</span><span class="tick" style="left:90%">3.6<br>Xuất sắc</span>
+</div>
+</div>
+</section>
+<section id="list">
+<h2>Bảng điểm: nơi sự thật lên tiếng</h2>
+<p class="hint">Bỏ chọn ô đầu dòng với môn không tính GPA (ví dụ Giáo dục thể chất). Muốn sửa môn nào thì xóa rồi nhập lại.</p>
+<div class="scroll"><table class="grades">
+<thead><tr><th>Tính</th><th>Môn học</th><th>Tín chỉ</th><th>Điểm chữ</th><th>Hệ 4</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="row"><button id="clear">Xóa hết, làm lại cuộc đời</button></div>
+</section>
+
+<section id="goal">
+<h2>Mục tiêu ra trường (giấc mơ có tính toán)</h2>
+<p class="hint">Hai ô đầu tự lấy từ bảng ở trên. Bạn có thể sửa tay nếu có thêm môn đã học ngoài bảng.</p>
+<div class="grid">
+<div><label for="T">Tổng tín chỉ chương trình</label><input type="number" id="T" min="1" step="1"></div>
+<div><label for="D">Tín chỉ đã tích lũy</label><input type="number" id="D" min="0" step="1"></div>
+<div><label for="C">GPA hiện tại (hệ 4)</label><input type="number" id="C" min="0" max="4" step="0.01"></div>
+<div><label for="X">GPA mục tiêu</label><input type="number" id="X" min="0" max="4" step="0.01"></div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="row" style="margin-top:6px"><button id="resync">Lấy lại số liệu từ bảng</button></div>
+<div class="verdict" id="verdict"></div>
+<div class="scroll" style="margin-top:18px"><table class="lv">
+<thead><tr><th>Xếp loại</th><th>GPA tối thiểu</th><th>GPA cần cho phần còn lại</th></tr></thead>
+<tbody id="lv"></tbody></table></div>
+<p class="note">Quy đổi theo thang phổ biến ở các trường đại học Việt Nam: A từ 8.5 (4.0), B+ từ 7.7 (3.5), B từ 7.0 (3.0), C+ từ 6.2 (2.5), C từ 5.5 (2.0), D+ từ 4.7 (1.5), D từ 4.0 (1.0), dưới 4.0 là F. Quy chế mỗi trường có thể khác một chút, hãy đối chiếu với sổ tay sinh viên của bạn. Xếp loại tốt nghiệp thường còn xét thêm các điều kiện khác ngoài GPA.</p>
+</section>
+</div>
+
+<div class="wrap" style="padding-top:0;text-align:center"><p class="note">Mọi số liệu chỉ nằm trong trình duyệt của bạn. Không ai biết bạn rớt môn nào, kể cả mình.</p></div>
+<div class="ov" id="ov" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="oT"><div class="mascot" id="oE"></div><h3 id="oT"></h3><p id="oM"></p><p class="delta" id="oD"></p><div class="row"><button class="pri" id="oOk">Xác nhận, chấp nhận số phận</button><button id="oNo">Sửa lại</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const G=[[8.5,"A",4],[7.7,"B+",3.5],[7,"B",3],[6.2,"C+",2.5],[5.5,"C",2],[4.7,"D+",1.5],[4,"D",1],[0,"F",0]];
+const LV=[[3.6,"Xuất sắc"],[3.2,"Giỏi"],[2.5,"Khá"],[2,"Trung bình"],[0,"Yếu"]];
+const conv=s=>G.find(g=>s>=g[0]);
+const parseG=t=>{t=String(t||"").trim().toUpperCase().replace(",",".");if(!t)return null;const g=G.find(x=>x[1]===t);if(g)return g;return /^[0-9.]+$/.test(t)?(G.find(x=>x[2]===parseFloat(t))||null):null};
+const cls=v=>LV.find(l=>v>=l[0]-1e-9)[1];
+const f2=v=>v.toFixed(2);
+let tt,prevRk;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function burst(e){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<22;i++){const s=document.createElement('span');s.className='conf';s.textContent=pick(e);s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.5+'s';document.body.append(s);setTimeout(()=>s.remove(),2800)}}
+const GQ={'A':['A! Ai cho bạn giỏi vậy?','Điểm A: giảng viên cũng bất ngờ.'],'B+':['B+: chữ A đang tập thể dục.','B+: sát nút A, tiếc nhẹ nhưng vẫn đẹp.'],'B':['B: êm ái, an toàn, không ai hỏi han.','B: lưng thẳng, lòng thanh thản.'],'C+':['C+: “mình đã cố rồi” chứ gì? Cố kiểu gì thì tự biết.','C+: qua môn thì qua, nhưng đừng có khoe nha.'],'C':['C: bạn với giảng viên chia tay trong hòa bình, chắc chẳng ai nhớ ai.','C: qua môn mà mừng lắm hả? Tầm thường ghê.'],'D+':['D+: vừa chạm vạch đích đã thở dốc, thể lực yếu hay học yếu?','D+: trời ơi, sát nút rớt luôn rồi đó cha nội.'],'D':['D: qua môn trong gang tấc. Mém tí là học lại, may chưa!','D: đây không phải điểm, đây là phép màu.'],'F':['F: học hành cái kiểu gì vậy? Học lại đi, đừng ngồi đó than.','F: rớt rồi! Mẹ mà biết là hết cơm tối nay.']};
+const QQ=[[3.6,'🤩','Xuất sắc! Chắc là mọt sách chính hiệu, ra đường nhớ nhìn xe đó.'],[3.2,'😎','Giỏi đó, nhưng đừng tưởng mình là Einstein. Thư viện còn sáng đèn là nhờ bạn.'],[2.5,'🙂','Khá. Nhạt như nước ốc, mẹ hỏi thì cứ nói “cũng tạm”.'],[2,'😅','Trung bình. Học kiểu gì mà ổn định ở mức không ai nhớ tên vậy trời?'],[0,'😵‍💫','Má ơi, GPA gì mà nhìn muốn khóc. Dậy học đi, điện thoại không học hộ bạn đâu!']];
+const NM=['Giải tích (nỗi đau ngọt ngào)','Mạng máy tính','Môn 7 giờ sáng thứ Bảy','Tiếng Anh chuyên ngành','Môn thầy cho điểm hào phóng'];
+const vq=n=>n<=2?'Dễ òm. Dễ vậy mà còn làm không nổi thì đúng là có vấn đề đó.':n<=2.8?'Làm được, miễn đừng trốn tiết rồi nằm lướt điện thoại nữa.':n<=3.4?'Hết giỡn rồi nha. Tắt TikTok, mở sách ra, đừng để mình nói lần hai.':n<=3.8?'Ngủ nướng nữa là toang. Cày như chó, cầu nguyện như thánh nha.':'Gần như điểm tuyệt đối mọi môn. Nghĩ mình là nhân vật chính phim học đường hả? Vậy thì cày đi!';
+let rows=null,goal=null;
+try{rows=JSON.parse(localStorage.getItem("gpa-rows2"));goal=JSON.parse(localStorage.getItem("gpa-goal"))}catch(e){}
+if(!Array.isArray(rows)){try{const o=JSON.parse(localStorage.getItem("gpa-rows"));if(Array.isArray(o))rows=o.map(r=>{const s=parseFloat(r.s);return{...r,s:s>=0&&s<=10?conv(s)[1]:""}})}catch(e){}}
+if(!Array.isArray(rows))rows=[];
+rows=rows.filter(r=>parseG(r.s)&&parseFloat(r.c)>0);
+if(!goal||typeof goal!=="object")goal={};
+goal={T:130,X:3.2,D:"",C:"",mD:false,mC:false,...goal};
+const save=()=>{try{localStorage.setItem("gpa-rows2",JSON.stringify(rows));localStorage.setItem("gpa-goal",JSON.stringify(goal))}catch(e){}};
+
+// thang màu
+const segs=[[50,10],[12.5,25],[17.5,45],[10,70],[10,100]];
+$("#track").innerHTML=segs.map(s=>`<i style="width:${s[0]}%;background:color-mix(in srgb,var(--accent) ${s[1]}%,var(--surface))"></i>`).join("");
+
+function stats(){let cr=0,p=0;for(const r of rows){const c=parseFloat(r.c),g=parseG(r.s);if(r.on&&c>0&&g){cr+=c;p+=c*g[2]}}return{cr,g4:cr?p/cr:null}}
+
+function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
+function renderRows(){
+  const tb=$("#rows");tb.replaceChildren();
+  if(!rows.length){tb.append(el("tr",{},[el("td",{colSpan:6,className:"empty",textContent:"Chưa có môn nào. Nhập ở ô phía trên đi, đừng để bảng trống trơn thế này."})]));return}
+  rows.forEach((r,i)=>{
+    const g=parseG(r.s);
+    const ck=el("input",{type:"checkbox",checked:r.on,ariaLabel:"Tính môn này vào GPA"});
+    ck.addEventListener("change",()=>{r.on=ck.checked;update()});
+    const x=el("button",{className:"x",title:"Xóa môn",ariaLabel:"Xóa môn",textContent:"×"});
+    x.addEventListener("click",()=>{const nm=r.n;rows.splice(i,1);renderRows();update();toast("Đã xóa "+nm+". Xóa khỏi bảng thì được, ngoài đời thì không.")});
+    tb.append(el("tr",{},[el("td",{},[ck]),el("td",{textContent:r.n}),el("td",{className:"c",textContent:r.c}),el("td",{className:"c",textContent:g[1]}),el("td",{className:"c",textContent:g[2].toFixed(1)}),el("td",{},[x])]));
+  });
+}
+
+function pin(id,lab,v,text){const p=$(id);if(v==null||isNaN(v)){p.style.opacity=0;return}const pc=Math.max(0,Math.min(100,v/4*100));p.style.opacity=1;p.style.left=pc+"%";p.classList.toggle("r",pc>82);p.classList.toggle("l",pc<18);$(lab).textContent=text}
+
+function need(X,T,D,C){const R=T-D;return R>0?(X*T-C*D)/R:null}
+function hint(n){if(n<=0)return"";const g=[...G].reverse().find(x=>x[2]>=n-1e-9);return g?`tương đương trung bình ${g[1]} (từ ${g[0]} điểm hệ 10)`:""}
+
+function update(){
+  const s=stats();
+  $("#g4").textContent=s.g4==null?"—":f2(s.g4);
+  {const q=s.g4==null?['😶','Chưa nhập môn nào mà đòi biết GPA hả? Nhập vô đi, ngại cái gì!']:(l=>[l[1],l[2]])(QQ.find(l=>s.g4>=l[0]-1e-9)),m=$('#mascot');
+  if(m.textContent!==q[0]){m.textContent=q[0];m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop')}
+  $('#quip').textContent=q[1];
+  const rk=s.g4==null?null:LV.findIndex(l=>s.g4>=l[0]-1e-9);
+  if(prevRk!=null&&rk!=null&&rk<prevRk&&rk<=1)burst(['🎉','✨','🎓','⭐','🥳']);if(prevRk!=null&&rk===4&&prevRk<4)burst(['💀','😭','📉']);prevRk=rk}
+  $("#info").innerHTML=s.g4==null?"Nhập ít nhất một môn có tín chỉ và điểm để xem kết quả.":`Xếp loại hiện tại: <strong>${cls(s.g4)}</strong>. Đã tính <strong>${s.cr}</strong> tín chỉ.`;
+  if(!goal.mD)$("#D").value=s.cr||"";
+  if(!goal.mC)$("#C").value=s.g4==null?"":f2(s.g4);
+  goal.D=$("#D").value;goal.C=$("#C").value;
+  pin("#pinMe","#pinMeL",s.g4,"Hiện tại "+(s.g4==null?"":f2(s.g4)));
+  renderGoal();save();
+}
+
+function renderGoal(){
+  const T=parseFloat($("#T").value),D=parseFloat($("#D").value),C=parseFloat($("#C").value),X=parseFloat($("#X").value);
+  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",Math.abs(parseFloat(b.dataset.x)-X)<1e-9));
+  pin("#pinTg","#pinTgL",X,"Mục tiêu "+(isNaN(X)?"":f2(X)));
+  const v=$("#verdict"),tb=$("#lv");tb.replaceChildren();
+  const ok=T>0&&D>=0&&C>=0&&C<=4;
+  if(!ok||isNaN(D)||isNaN(C)){v.className="verdict";v.textContent="Nhập tổng tín chỉ, tín chỉ đã tích lũy và GPA hiện tại để tính.";return}
+  const R=T-D;
+  if(R<=0){v.className="verdict";v.innerHTML=`Bạn đã tích lũy đủ ${T} tín chỉ, GPA cuối cùng là <b>${f2(C)}</b> (${cls(C)}).`;return}
+  LV.slice(0,4).forEach(l=>{const n=need(l[0],T,D,C);let t,c="";
+    if(n<=0){t="Đã đảm bảo";c="ok"}else if(n>4+1e-9){t="Không thể đạt";c="no"}else t=f2(n);
+    const r=el("tr",{},[el("td",{textContent:l[1]}),el("td",{textContent:f2(l[0])}),el("td",{className:c,textContent:t})]);tb.append(r)});
+  if(isNaN(X)||X<0||X>4){v.className="verdict";v.textContent="Nhập GPA mục tiêu từ 0 đến 4.";return}
+  const n=need(X,T,D,C),best=(C*D+4*R)/T,worst=(C*D)/T;
+  if(n>4+1e-9){v.className="verdict bad";v.innerHTML=`Mục tiêu <b>${f2(X)}</b> chưa thể đạt: dù đạt 4.00 cho cả ${R} tín chỉ còn lại, GPA ra trường cao nhất là <b>${f2(best)}</b>. Toán học xin chịu, phép màu cũng không có trong quy chế. Mơ ít thôi bạn ơi, đặt mục tiêu thực tế đi!`}
+  else if(n<=0){v.className="verdict good";v.innerHTML=`Mục tiêu <b>${f2(X)}</b> đã chắc chắn: dù các môn còn lại bị 0 điểm, GPA ra trường vẫn là <b>${f2(worst)}</b> trở lên. Đạt chắc rồi mà còn ngồi đây hả? Đặt mục tiêu cao hơn đi, đừng có lười!`}
+  else{v.className="verdict";v.innerHTML=`Để ra trường với GPA <b>${f2(X)}</b>, ${R} tín chỉ còn lại cần trung bình tối thiểu<br><b class="n">${f2(n)}</b> <span style="color:var(--mute)">/ 4.00 ${hint(n)}</span><p style="margin:8px 0 0;font-weight:600">${vq(n)}</p>`}
+}
+
+// chips
+$("#chips").append(...LV.slice(0,4).map(l=>{const b=el("button",{textContent:`${l[1]} ${f2(l[0])}`});b.dataset.x=l[0];b.addEventListener("click",()=>{$("#X").value=l[0];goal.X=l[0];renderGoal();save()});return b}));
+
+$("#T").value=goal.T;$("#X").value=goal.X;
+if(goal.mD)$("#D").value=goal.D;if(goal.mC)$("#C").value=goal.C;
+$("#T").addEventListener("input",()=>{goal.T=$("#T").value;renderGoal();save()});
+$("#X").addEventListener("input",()=>{goal.X=$("#X").value;renderGoal();save()});
+$("#D").addEventListener("input",()=>{goal.mD=true;goal.D=$("#D").value;renderGoal();save()});
+$("#C").addEventListener("input",()=>{goal.mC=true;goal.C=$("#C").value;renderGoal();save()});
+$("#resync").addEventListener("click",()=>{goal.mD=goal.mC=false;update()});
+const fN=$("#fN"),fC=$("#fC"),fS=$("#fS"),ov=$("#ov");let pend=null;
+const EM={'A':'🤩','B+':'😎','B':'🙂','C+':'😅','C':'😬','D+':'😰','D':'😱','F':'💀'};
+function roast(g,c){let m=pick(GQ[g[1]]);if(c>=4&&g[2]<=2)m+=' Môn tận '+c+' tín chỉ mà điểm vậy, GPA khóc thét luôn.';else if(c>=4&&g[2]>=3.5)m+=' Môn nặng ký mà ẵm điểm cao, nể thật.';else if(c<=1&&g[2]<=1)m+=' May mà chỉ có '+c+' tín chỉ.';return m}
+function closeOv(){ov.hidden=true;pend=null}
+function submitForm(){
+  const c=parseFloat(fC.value),g=parseG(fS.value),n=fN.value.trim()||'Môn bí ẩn';
+  if(!(c>0)){toast('Tín chỉ phải là số dương. Học mà không biết mấy tín thì thôi nghỉ đi.');fC.focus();return}
+  if(!g){toast('Điểm gì kỳ vậy? Gõ A, B+, B... hoặc số từ 0 đến 4 thôi.');fS.focus();return}
+  const before=stats().g4,keep=rows;rows=rows.concat([{n,c,s:g[1],on:true}]);const after=stats().g4;rows=keep;
+  pend={n,c,s:g[1],on:true};
+  $('#oE').textContent=EM[g[1]];$('#oT').textContent=n+', '+c+' tín chỉ, điểm '+g[1];$('#oM').textContent=roast(g,c);
+  const d=before==null?0:after-before;
+  $('#oD').textContent=before==null?'GPA đầu tiên của bạn sẽ là '+f2(after)+'. Hồi hộp chưa?':'GPA: '+f2(before)+' → '+f2(after)+(d>0.0001?' (▲ '+f2(d)+') Lên hương rồi đó!':d<-0.0001?' (▼ '+f2(-d)+') Tụt dốc không phanh!':' (không đổi, nhạt thật)');
+  ov.hidden=false;setTimeout(()=>$('#oOk').focus(),30);
+}
+$('#oOk').addEventListener('click',()=>{if(!pend)return;rows.push(pend);closeOv();renderRows();update();fN.value='';fC.value='';fS.value='';$('#fQ').textContent='';syncChips();fN.focus();toast(pick(['Đã vào bảng. Hết đường lùi rồi nha!','Ghi sổ xong. Chối cũng không được nữa.','Xong. Điểm này sẽ theo bạn đến hết đời sinh viên.']))});
+$('#oNo').addEventListener('click',()=>{closeOv();fS.focus()});
+ov.addEventListener('click',e=>{if(e.target===ov)closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeOv()});
+$('#fGo').addEventListener('click',submitForm);
+[fN,fC,fS].forEach((inp,i,a)=>inp.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;e.preventDefault();if(a[i+1])a[i+1].focus();else submitForm()}));
+fS.addEventListener('input',()=>{syncChips();const g=parseG(fS.value),t=fS.value.trim();$('#fQ').textContent=g?(/^[A-Za-z]/.test(t)?'= '+g[2].toFixed(1)+' (hệ 4)':'= '+g[1]):(t?'Hmm, điểm này lạ lắm':'')});
+let cw=false,ct;const CL0='Xóa hết, làm lại cuộc đời';$("#clear").addEventListener("click",function(){if(!cw){cw=true;this.textContent='Chắc chưa? Bấm nữa là hết đường chối nha';ct=setTimeout(()=>{cw=false;this.textContent=CL0},3000);return}clearTimeout(ct);cw=false;this.textContent=CL0;rows=[];renderRows();update();toast('Xóa sạch rồi. Tiếc là điểm thật ngoài đời đâu có xóa được.')});
+
+function syncChips(){document.querySelectorAll('#cC button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===fC.value.trim()));const g=parseG(fS.value);document.querySelectorAll('#cG button').forEach(b=>b.setAttribute('aria-pressed',!!g&&b.dataset.v===g[1]))}
+function mkChips(box,label,vals,inp){box.className='s2 qc';box.append(el('span',{textContent:label}));vals.forEach(v=>{const b=el('button',{type:'button',textContent:v});b.dataset.v=v;b.addEventListener('click',()=>{inp.value=v;inp.dispatchEvent(new Event('input'))});box.append(b)})}
+mkChips($('#cC'),'Tín chỉ nhanh',['1','2','3','4','5'],fC);
+mkChips($('#cG'),'Điểm nhanh',['A','B+','B','C+','C','D+','D','F'],fS);
+fC.addEventListener('input',syncChips);
+renderRows();update();
+</script>
+</body>
+</html>
